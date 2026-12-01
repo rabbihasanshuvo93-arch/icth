@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RABBI HASAN SHUVO — Aspiring Professional Video Editor & Designer</title>
+  <meta name="description" content="Personal portfolio of Rabbi Hasan Shuvo — Aspiring Professional Video Editor, Graphic Designer, and Web Designer based in Rajshahi, Bangladesh." />
+
+  <!-- Google Fonts: Anton, Oswald, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0A',
+            charcoal: '#121212',
+            offwhite: '#F4F4F0',
+            muted: '#8E8E8A',
+            accent: 'var(--accent-color, #E11D2E)',
+          },
+          fontFamily: {
+            anton: ['Anton', 'sans-serif'],
+            oswald: ['Oswald', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Cinematic Editorial CSS -->
+  <style>
+    :root {
+      --bg-obsidian: #0A0A0A;
+      --text-offwhite: #F4F4F0;
+      --accent-color: #E11D2E;
+      --accent-glow: rgba(225, 29, 46, 0.28);
+      --hairline: rgba(244, 244, 240, 0.08);
+      --hairline-strong: rgba(244, 244, 240, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-offwhite);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background-color: var(--accent-color);
+      color: #F4F4F0;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272725;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-color);
+    }
+
+    /* Subtle Film Grain Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9990;
+      opacity: 0.042;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Vertical Architectural Hairline Grid */
+    .architectural-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    @media (min-width: 1024px) {
+      .architectural-grid {
+        grid-template-columns: repeat(6, 1fr);
+        padding: 0 3rem;
+      }
+    }
+    .architectural-grid span {
+      border-left: 1px solid var(--hairline);
+      height: 100%;
+    }
+    .architectural-grid span:last-child {
+      border-right: 1px solid var(--hairline);
+    }
+
+    /* Dramatic Portrait Vignette */
+    .portrait-vignette {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #1d1d1b 0%, #0d0d0c 72%, #0A0A0A 100%);
+    }
+    .portrait-vignette::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, transparent 42%, rgba(10, 10, 10, 0.88) 100%),
+        linear-gradient(to top, #0A0A0A 0%, transparent 28%, transparent 80%, rgba(10, 10, 10, 0.65) 100%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Split Character Hero Animation */
+    .split-char {
+      display: inline-block;
+      transform: translateY(115%);
+      opacity: 0;
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease;
+    }
+    .hero-loaded .split-char {
+      transform: translateY(0%);
+      opacity: 1;
+    }
+
+    /* Reveal on Scroll */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Infinite Marquee Animation */
+    @keyframes marqueeScroll {
+      0% {
+        transform: translate3d(0%, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Custom Magnetic Cursor (Desktop Only) */
+    @media (hover: hover) and (pointer: fine) {
+      .custom-cursor-dot,
+      .custom-cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9999;
+        border-radius: 9999px;
+        transform: translate(-50%, -50%);
+      }
+      .custom-cursor-dot {
+        width: 6px;
+        height: 6px;
+        background-color: var(--accent-color);
+        transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
+      }
+      .custom-cursor-ring {
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(244, 244, 240, 0.38);
+        transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                    height 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                    border-color 0.25s ease,
+                    background-color 0.25s ease;
+      }
+      .custom-cursor-ring.cursor-hover {
+        width: 58px;
+        height: 58px;
+        border-color: var(--accent-color);
+        background-color: rgba(225, 29, 46, 0.08);
+      }
+    }
+    @media (hover: none), (pointer: coarse) {
+      .custom-cursor-dot,
+      .custom-cursor-ring {
+        display: none !important;
+      }
+    }
+
+    /* Editorial Stroke Text */
+    .text-stroke-editorial {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(244, 244, 240, 0.28);
+      transition: -webkit-text-stroke-color 0.35s ease, color 0.35s ease;
+    }
+    .group:hover .text-stroke-editorial {
+      -webkit-text-stroke-color: var(--accent-color);
+    }
+
+    /* Preloader Transition */
+    #preloader {
+      transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.6s ease;
+    }
+    #preloader.preloader-hidden {
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    /* Floating Navigation Dock Glass */
+    .floating-dock {
+      background: rgba(14, 14, 14, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(244, 244, 240, 0.12);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-offwhite selection:bg-accent selection:text-offwhite relative">
+
+  <!-- ==================== 1. ANIMATED CINEMATIC PRELOADER ==================== -->
+  <div id="preloader" class="fixed inset-0 z-[10000] bg-obsidian flex flex-col justify-between p-6 sm:p-10">
+    <div class="flex items-center justify-between font-mono text-xs tracking-widest uppercase text-muted">
+      <span>PORTFOLIO ARCHIVE // 2026</span>
+      <span>RAJSHAHI, BD</span>
+    </div>
+
+    <div class="my-auto">
+      <p class="font-mono text-xs uppercase tracking-[0.28em] text-accent mb-3">INITIALIZING EDITORIAL REEL</p>
+      <h2 class="font-anton text-4xl sm:text-6xl md:text-7xl tracking-tight uppercase text-offwhite">
+        RABBI HASAN SHUVO
+      </h2>
+      <div class="w-full max-w-md h-[2px] bg-white/10 mt-6 overflow-hidden rounded-full">
+        <div id="preloader-bar" class="h-full bg-accent w-0 transition-all duration-150 ease-out"></div>
+      </div>
+    </div>
+
+    <div class="flex items-end justify-between">
+      <span class="font-mono text-xs text-muted uppercase tracking-widest">LOADING VISUALS &amp; ASSETS</span>
+      <span id="preloader-counter" class="font-anton text-5xl sm:text-6xl text-offwhite leading-none">00%</span>
+    </div>
+  </div>
+
+  <!-- ==================== 2. FILM GRAIN & ARCHITECTURAL GRID ==================== -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="architectural-grid" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span class="hidden lg:block"></span>
+    <span class="hidden lg:block"></span>
+  </div>
+
+  <!-- ==================== 3. TOP SCROLL PROGRESS BAR ==================== -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] bg-white/5 z-[9980]" aria-hidden="true">
+    <div id="scroll-progress" class="h-full bg-accent w-0 transition-[width] duration-75"></div>
+  </div>
+
+  <!-- ==================== 4. CUSTOM MAGNETIC CURSOR ==================== -->
+  <div id="cursor-dot" class="custom-cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" class="custom-cursor-ring" aria-hidden="true"></div>
+
+  <!-- ==================== 5. TOP EDITORIAL HEADER BAR ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/[0.08] bg-obsidian/80 backdrop-blur-md">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Identity -->
+      <a href="#home" class="magnetic-target flex items-center gap-3 group" aria-label="Rabbi Hasan Shuvo Home">
+        <span class="w-2.5 h-2.5 rounded-full bg-accent inline-block group-hover:scale-125 transition-transform"></span>
+        <span class="font-anton text-lg sm:text-xl tracking-wider uppercase text-offwhite">
+          RABBI HASAN SHUVO
+        </span>
+      </a>
+
+      <!-- Live Rajshahi / Dhaka Clock & Status -->
+      <div class="hidden md:flex items-center gap-6 font-mono text-xs tracking-wider text-muted">
+        <div class="flex items-center gap-2">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+          </span>
+          <span class="text-offwhite/90">RAJSHAHI, BD</span>
+        </div>
+        <span class="text-white/20">|</span>
+        <div id="live-clock" class="text-offwhite font-medium tabular-nums">--:--:-- BST</div>
+      </div>
+
+      <!-- Right Controls: Accent Switcher, Quick Contact Modal, Mobile Menu -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Accent Theme Switcher -->
+        <div class="relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03]" title="Switch Editorial Accent Color">
+          <span class="hidden sm:inline font-mono text-[10px] uppercase tracking-widest text-muted mr-1">ACCENT</span>
+          <button type="button" data-accent="#E11D2E" aria-label="Crimson Red Accent" class="accent-btn w-3.5 h-3.5 rounded-full bg-[#E11D2E] ring-2 ring-offwhite ring-offset-2 ring-offset-obsidian transition-transform hover:scale-110"></button>
+          <button type="button" data-accent="#F59E0B" aria-label="Cinematic Amber Accent" class="accent-btn w-3.5 h-3.5 rounded-full bg-[#F59E0B] opacity-70 hover:opacity-100 transition-transform hover:scale-110"></button>
+          <button type="button" data-accent="#3B82F6" aria-label="Cobalt Blue Accent" class="accent-btn w-3.5 h-3.5 rounded-full bg-[#3B82F6] opacity-70 hover:opacity-100 transition-transform hover:scale-110"></button>
+          <button type="button" data-accent="#10B981" aria-label="Emerald Green Accent" class="accent-btn w-3.5 h-3.5 rounded-full bg-[#10B981] opacity-70 hover:opacity-100 transition-transform hover:scale-110"></button>
+        </div>
+
+        <!-- Quick Contact Modal Trigger -->
+        <button type="button" id="open-contact-modal-btn" class="magnetic-target hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-offwhite font-mono text-xs uppercase tracking-widest hover:brightness-110 transition-all">
+          <span>LET'S TALK</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" id="mobile-menu-toggle" aria-label="Open Navigation Menu" class="lg:hidden p-2.5 rounded-full border border-white/15 bg-white/[0.04] text-offwhite hover:border-accent transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 6. MOBILE NAVIGATION DRAWER ==================== -->
+  <div id="mobile-menu-drawer" class="fixed inset-0 z-[90] bg-obsidian/98 backdrop-blur-xl hidden flex-col justify-between p-6 sm:p-10 overflow-y-auto">
+    <div class="flex items-center justify-between border-b border-white/10 pb-5">
+      <span class="font-anton text-xl tracking-wider uppercase">RABBI HASAN SHUVO</span>
+      <button type="button" id="mobile-menu-close" aria-label="Close Navigation Menu" class="p-2.5 rounded-full border border-white/15 text-offwhite hover:border-accent">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <nav class="my-8 grid grid-cols-1 sm:grid-cols-2 gap-3" aria-label="Mobile Navigation">
+      <a href="#home" class="mobile-nav-link font-anton text-3xl uppercase tracking-wide py-2 border-b border-white/10 hover:text-accent transition-colors">01. HOME</a>
+      <a href="#about" class="mobile-nav-link font-anton text-3xl uppercase tracking-wide py-2 border-b border-white/10 hover:text-accent transition-colors">02. ABOUT ME</a>
+      <a href="#education" class="mobile-nav-link font-anton text-3xl uppercase tracking-wide py-2 border-b border-white/10 hover:text-accent transition-colors">03. EDUCATION</a>
+      <a href="#skills" class="mobile-nav-link font-anton text-3xl uppercase tracking-wide py-2 border-b border-white/10 hover:text-accent transition-colors">04. SKILLS</a>
+      <a href="#goals" class="mobile-nav-link font-anton text-3xl uppercase tracking-wide py-2 border-b border-white/10 hover:text-accent transition-colors">05. MY GOALS</a>
+      <a href="#projects" class="mobile-nav-link font-anton text-3xl uppercase tracking-wide py-2 border-b border-white/10 hover:text-accent transition-colors">06. PROJECTS</a>
+      <a href="#achievements" class="mobile-nav-link font-anton text-3xl uppercase tracking-wide py-2 border-b border-white/10 hover:text-accent transition-colors">07. ACHIEVEMENTS</a>
+      <a href="#hobbies" class="mobile-nav-link font-anton text-3xl uppercase tracking-wide py-2 border-b border-white/10 hover:text-accent transition-colors">08. HOBBIES</a>
+      <a href="#sport" class="mobile-nav-link font-anton text-3xl uppercase tracking-wide py-2 border-b border-white/10 hover:text-accent transition-colors">09. FOOTBALL</a>
+      <a href="#gallery" class="mobile-nav-link font-anton text-3xl uppercase tracking-wide py-2 border-b border-white/10 hover:text-accent transition-colors">10. GALLERY</a>
+      <a href="#contact" class="mobile-nav-link font-anton text-3xl uppercase tracking-wide py-2 border-b border-white/10 hover:text-accent transition-colors">11. CONTACT</a>
+    </nav>
+
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-white/10 font-mono text-xs text-muted">
+      <span>RAJSHAHI, BANGLADESH // HSC 2028</span>
+      <button type="button" id="mobile-contact-trigger" class="px-5 py-3 rounded-full bg-accent text-offwhite uppercase tracking-widest text-center">
+        OPEN CONTACT MODAL
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN EDITORIAL CONTENT ==================== -->
+  <main class="relative z-10">
+
+    <!-- ==================== SECTION 1: HOME / HERO ==================== -->
+    <section id="home" class="relative min-h-screen pt-24 sm:pt-28 pb-16 flex flex-col justify-between border-b border-white/[0.08] overflow-hidden">
+      <div class="max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 my-auto">
+        <!-- Top Metadata Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6 sm:mb-10 font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-muted">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded bg-accent/15 text-accent border border-accent/30 font-semibold">EDITION 2026</span>
+            <span>ASPIRING PROFESSIONAL VIDEO EDITOR</span>
+          </div>
+          <div class="md:hidden text-offwhite" id="live-clock-mobile">--:--:-- BST</div>
+          <div class="hidden sm:block">HUMANITIES // HSC 2028</div>
+        </div>
+
+        <!-- Oversized Split-Character Hero Heading -->
+        <div class="relative z-20 select-none">
+          <h1 id="hero-split-title" aria-label="RABBI HASAN SHUVO" class="font-anton uppercase leading-[0.88] tracking-[-0.02em] text-[15vw] sm:text-[13vw] lg:text-[11.2vw] text-offwhite">
+            <span class="block overflow-hidden pb-1">
+              <span class="split-word" data-text="RABBI HASAN">RABBI HASAN</span>
+            </span>
+            <span class="block overflow-hidden text-accent">
+              <span class="split-word" data-text="SHUVO">SHUVO</span>
+            </span>
+          </h1>
+        </div>
+
+        <!-- Hero Lower Grid: Editorial Intro + Dramatic Portrait Vignette -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end mt-8 sm:mt-12">
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-7 space-y-6">
+            <p class="font-oswald text-xl sm:text-2xl md:text-3xl uppercase tracking-wide text-offwhite/95 leading-snug max-w-2xl">
+              Crafting visual rhythm, graphic precision, and modern web experiences from <span class="text-accent">Rajshahi, Bangladesh</span>.
+            </p>
+
+            <p class="text-sm sm:text-base text-muted max-w-xl leading-relaxed">
+              Student of Humanities at <strong class="text-offwhite font-medium">Rajshahi Cantonment Public School &amp; College</strong> (HSC 2028), dedicated to visual storytelling through <span class="text-offwhite">Video Editing</span>, <span class="text-offwhite">Graphic Design</span>, and <span class="text-offwhite">Web Design</span>.
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a href="#projects" class="magnetic-target inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-accent text-offwhite font-mono text-xs uppercase tracking-widest font-medium hover:brightness-110 transition-all shadow-lg shadow-accent/20">
+                <span>EXPLORE WORK</span>
+                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#about" class="magnetic-target inline-flex items-center gap-3 px-6 py-3.5 rounded-full border border-white/20 bg-white/[0.03] text-offwhite font-mono text-xs uppercase tracking-widest hover:border-accent hover:text-accent transition-all">
+                <span>ABOUT ME</span>
+              </a>
+              <button type="button" id="hero-contact-btn" class="magnetic-target inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full border border-white/10 text-muted hover:text-offwhite font-mono text-xs uppercase tracking-widest transition-colors">
+                <i data-lucide="mail" class="w-3.5 h-3.5 text-accent"></i>
+                <span>DIRECT INQUIRY</span>
+              </button>
+            </div>
+
+            <!-- Key Focus Pills -->
+            <div class="pt-4 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg font-mono">
+              <div>
+                <span class="block text-[10px] text-muted uppercase tracking-widest">DISCIPLINE 01</span>
+                <span class="text-xs sm:text-sm text-offwhite font-medium">VIDEO EDITING</span>
+              </div>
+              <div>
+                <span class="block text-[10px] text-muted uppercase tracking-widest">DISCIPLINE 02</span>
+                <span class="text-xs sm:text-sm text-offwhite font-medium">GRAPHIC DESIGN</span>
+              </div>
+              <div>
+                <span class="block text-[10px] text-muted uppercase tracking-widest">DISCIPLINE 03</span>
+                <span class="text-xs sm:text-sm text-offwhite font-medium">WEB DESIGN</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Hero Profile Photo Slot (images/profile.jpg) with Parallax & Vignette -->
+          <div class="lg:col-span-5 flex justify-start lg:justify-end">
+            <div id="hero-parallax-card" class="relative w-full max-w-md rounded-2xl border border-white/15 bg-charcoal p-3 shadow-2xl transition-transform duration-200 ease-out">
+              <div class="portrait-vignette rounded-xl aspect-[4/5] w-full flex items-center justify-center relative">
+                <!-- Replaceable Local Portrait Image -->
+                <img
+                  src="images/profile.jpg"
+                  alt="Rabbi Hasan Shuvo Portrait"
+                  class="w-full h-full object-cover object-center relative z-[2] grayscale contrast-125 hover:grayscale-0 transition-all duration-700"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                />
+                <!-- Elegant Non-Artificial Placeholder Fallback when images/profile.jpg is not yet placed -->
+                <div class="hidden absolute inset-0 z-[2] flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#171716] to-[#0c0c0b]">
+                  <div class="w-20 h-20 rounded-full border border-dashed border-accent/60 flex items-center justify-center mb-4 bg-accent/5">
+                    <i data-lucide="camera" class="w-8 h-8 text-accent"></i>
+                  </div>
+                  <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-accent mb-1">PORTRAIT SLOT READY</span>
+                  <p class="font-oswald text-lg uppercase tracking-wide text-offwhite">RABBI HASAN SHUVO</p>
+                  <p class="font-mono text-[11px] text-muted mt-2 max-w-[230px]">
+                    Place your photo at <code class="text-offwhite bg-white/10 px-1.5 py-0.5 rounded">images/profile.jpg</code> to display automatically.
+                  </p>
+                </div>
+
+                <!-- Overlay Frame Caption -->
+                <div class="absolute bottom-3 left-3 right-3 z-[4] flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-offwhite/85 bg-obsidian/70 backdrop-blur-md px-3 py-2 rounded-lg border border-white/10">
+                  <span>FRAME 01 // RHS</span>
+                  <span class="text-accent">RAJSHAHI, BD</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Infinite Cinematic Marquee Strip -->
+      <div class="marquee-wrapper mt-14 border-y border-white/[0.08] bg-white/[0.015] py-3.5 overflow-hidden">
+        <div class="marquee-track font-anton text-2xl sm:text-3xl uppercase tracking-wider text-offwhite/90">
+          <div class="flex items-center gap-8 px-4">
+            <span>RABBI HASAN SHUVO</span>
+            <span class="text-accent">✦</span>
+            <span>ASPIRING PROFESSIONAL VIDEO EDITOR</span>
+            <span class="text-accent">✦</span>
+            <span>GRAPHIC DESIGN</span>
+            <span class="text-accent">✦</span>
+            <span>WEB DESIGN</span>
+            <span class="text-accent">✦</span>
+            <span>RAJSHAHI, BANGLADESH</span>
+            <span class="text-accent">✦</span>
+            <span>HSC 2028</span>
+            <span class="text-accent">✦</span>
+          </div>
+          <div class="flex items-center gap-8 px-4" aria-hidden="true">
+            <span>RABBI HASAN SHUVO</span>
+            <span class="text-accent">✦</span>
+            <span>ASPIRING PROFESSIONAL VIDEO EDITOR</span>
+            <span class="text-accent">✦</span>
+            <span>GRAPHIC DESIGN</span>
+            <span class="text-accent">✦</span>
+            <span>WEB DESIGN</span>
+            <span class="text-accent">✦</span>
+            <span>RAJSHAHI, BANGLADESH</span>
+            <span class="text-accent">✦</span>
+            <span>HSC 2028</span>
+            <span class="text-accent">✦</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: ABOUT ME ==================== -->
+    <section id="about" class="py-20 sm:py-28 border-b border-white/[0.08]">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <!-- Section Header -->
+        <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.25em] text-accent block mb-2">01 // BIOGRAPHY &amp; IDENTITY</span>
+            <h2 class="font-anton text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-none">ABOUT ME</h2>
+          </div>
+          <p class="font-mono text-xs uppercase tracking-widest text-muted">
+            PERSONAL DOSSIER — RABBI HASAN SHUVO
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Dedicated About Portrait Container (images/profile.jpg) -->
+          <div class="reveal-up lg:col-span-5">
+            <div class="relative rounded-2xl border border-white/15 bg-charcoal p-3.5">
+              <div class="portrait-vignette rounded-xl aspect-[4/5] w-full flex items-center justify-center relative">
+                <img
+                  src="images/profile.jpg"
+                  alt="Rabbi Hasan Shuvo — About Portrait"
+                  class="w-full h-full object-cover object-center relative z-[2] grayscale contrast-125 hover:grayscale-0 transition-all duration-700"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                />
+                <div class="hidden absolute inset-0 z-[2] flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#161615] to-[#0a0a0a]">
+                  <div class="w-16 h-16 rounded-full border border-dashed border-accent/60 flex items-center justify-center mb-4 bg-accent/5">
+                    <i data-lucide="user-square-2" class="w-7 h-7 text-accent"></i>
+                  </div>
+                  <span class="font-mono text-[11px] uppercase tracking-widest text-accent">PROFILE PHOTO PLACEHOLDER</span>
+                  <p class="font-oswald text-base uppercase text-offwhite mt-1">RABBI HASAN SHUVO</p>
+                  <p class="font-mono text-[11px] text-muted mt-2">
+                    Awaiting real photograph at <code class="text-offwhite bg-white/10 px-1.5 py-0.5 rounded">images/profile.jpg</code>
+                  </p>
+                </div>
+
+                <div class="absolute top-3 left-3 z-[4] px-3 py-1 rounded-full bg-obsidian/80 border border-white/10 font-mono text-[10px] uppercase tracking-widest text-offwhite">
+                  PROFILE // 02
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editorial Narrative & Fact Sheet -->
+          <div class="reveal-up lg:col-span-7 space-y-8">
+            <div class="space-y-5">
+              <h3 class="font-oswald text-2xl sm:text-4xl uppercase tracking-wide text-offwhite leading-tight">
+                I am <span class="text-accent">Rabbi Hasan Shuvo</span> — a creative student and visual storyteller from Rajshahi, Bangladesh.
+              </h3>
+              <p class="text-muted text-base sm:text-lg leading-relaxed">
+                Currently pursuing my Higher Secondary education in the <span class="text-offwhite font-medium">Humanities</span> department at <span class="text-offwhite font-medium">Rajshahi Cantonment Public School &amp; College</span> (Batch of HSC 2028), I balance academic discipline with a deep commitment to digital media production.
+              </p>
+              <p class="text-muted text-base leading-relaxed">
+                My creative foundation spans <span class="text-offwhite">Video Editing</span>, <span class="text-offwhite">Graphic Design</span>, and <span class="text-offwhite">Web Design</span>. Whether cutting rhythmic video sequences, composing clean visual layouts, or structuring responsive interfaces, my objective is to grow into a versatile, industry-ready <span class="text-accent font-medium">Professional Video Editor</span>.
+              </p>
+            </div>
+
+            <!-- Structured Fact Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-white/10">
+              <div class="p-4 rounded-xl border border-white/10 bg-white/[0.02]">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-muted block mb-1">FULL NAME</span>
+                <span class="font-oswald text-lg uppercase text-offwhite">Rabbi Hasan Shuvo</span>
+              </div>
+              <div class="p-4 rounded-xl border border-white/10 bg-white/[0.02]">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-muted block mb-1">LOCATION</span>
+                <span class="font-oswald text-lg uppercase text-offwhite">Rajshahi, Bangladesh</span>
+              </div>
+              <div class="p-4 rounded-xl border border-white/10 bg-white/[0.02]">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-muted block mb-1">ACADEMIC INSTITUTION</span>
+                <span class="font-oswald text-lg uppercase text-offwhite">Rajshahi Cantonment Public School &amp; College</span>
+              </div>
+              <div class="p-4 rounded-xl border border-white/10 bg-white/[0.02]">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-muted block mb-1">PRIMARY CAREER AMBITION</span>
+                <span class="font-oswald text-lg uppercase text-accent">Aspiring Professional Video Editor</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: EDUCATION ==================== -->
+    <section id="education" class="py-20 sm:py-28 border-b border-white/[0.08]">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.25em] text-accent block mb-2">02 // ACADEMIC RECORD</span>
+            <h2 class="font-anton text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-none">EDUCATION</h2>
+          </div>
+          <span class="font-mono text-xs uppercase tracking-widest text-muted">ACADEMIC TIMELINE // HSC 2028</span>
+        </div>
+
+        <div class="reveal-up rounded-2xl border border-white/15 bg-charcoal/80 p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-accent/5 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10">
+            <div class="lg:col-span-4 space-y-3">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 font-mono text-xs text-accent uppercase tracking-widest">
+                <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+                <span>CURRENTLY ENROLLED</span>
+              </span>
+              <div class="font-anton text-4xl sm:text-5xl text-offwhite tracking-tight pt-2">
+                HSC 2028
+              </div>
+              <p class="font-mono text-xs uppercase tracking-widest text-muted">
+                HIGHER SECONDARY CERTIFICATE CANDIDATE
+              </p>
+            </div>
+
+            <div class="lg:col-span-8 space-y-6 lg:border-l lg:border-white/10 lg:pl-10">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-muted block mb-1">INSTITUTION</span>
+                <h3 class="font-oswald text-2xl sm:text-3xl md:text-4xl uppercase text-offwhite tracking-wide">
+                  Rajshahi Cantonment Public School &amp; College
+                </h3>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                <div class="p-4 rounded-xl border border-white/10 bg-obsidian/70">
+                  <span class="font-mono text-[10px] uppercase tracking-widest text-muted block mb-1">DEPARTMENT</span>
+                  <span class="font-oswald text-xl uppercase text-offwhite">Humanities</span>
+                </div>
+                <div class="p-4 rounded-xl border border-white/10 bg-obsidian/70">
+                  <span class="font-mono text-[10px] uppercase tracking-widest text-muted block mb-1">ACADEMIC YEAR</span>
+                  <span class="font-oswald text-xl uppercase text-accent">HSC 2028</span>
+                </div>
+                <div class="p-4 rounded-xl border border-white/10 bg-obsidian/70">
+                  <span class="font-mono text-[10px] uppercase tracking-widest text-muted block mb-1">CAMPUS LOCATION</span>
+                  <span class="font-oswald text-xl uppercase text-offwhite">Rajshahi, Bangladesh</span>
+                </div>
+              </div>
+
+              <p class="text-sm sm:text-base text-muted leading-relaxed">
+                Studying in the Humanities stream fosters strong analytical reading, cultural awareness, and narrative comprehension—qualities that directly elevate visual storytelling and editorial pacing in video production.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: SKILLS ==================== -->
+    <section id="skills" class="py-20 sm:py-28 border-b border-white/[0.08]">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.25em] text-accent block mb-2">03 // CORE CAPABILITIES</span>
+            <h2 class="font-anton text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-none">SKILLS</h2>
+          </div>
+          <p class="font-mono text-xs uppercase tracking-widest text-muted max-w-sm">
+            THREE INTERCONNECTED CREATIVE DISCIPLINES
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Skill 01: Video Editing -->
+          <article class="reveal-up group rounded-2xl border border-white/15 bg-charcoal p-7 sm:p-8 flex flex-col justify-between hover:border-accent transition-all duration-300">
+            <div>
+              <div class="flex items-center justify-between mb-8">
+                <span class="font-anton text-5xl text-stroke-editorial">01</span>
+                <div class="w-12 h-12 rounded-xl border border-white/10 bg-white/[0.03] flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-offwhite transition-colors">
+                  <i data-lucide="clapperboard" class="w-6 h-6"></i>
+                </div>
+              </div>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-accent block mb-2">PRIMARY FOCUS</span>
+              <h3 class="font-oswald text-3xl uppercase text-offwhite tracking-wide mb-4">Video Editing</h3>
+              <p class="text-sm text-muted leading-relaxed mb-6">
+                Story-driven timeline assembly, rhythmic cuts, seamless transitions, pacing control, audio-visual synchronization, and cinematic color mood styling.
+              </p>
+            </div>
+
+            <div class="pt-5 border-t border-white/10 flex flex-wrap gap-2 font-mono text-[11px] text-offwhite/85">
+              <span class="px-2.5 py-1 rounded bg-white/[0.04] border border-white/10">Timeline Pacing</span>
+              <span class="px-2.5 py-1 rounded bg-white/[0.04] border border-white/10">Color Grading</span>
+              <span class="px-2.5 py-1 rounded bg-white/[0.04] border border-white/10">Sound Sync</span>
+            </div>
+          </article>
+
+          <!-- Skill 02: Graphic Design -->
+          <article class="reveal-up group rounded-2xl border border-white/15 bg-charcoal p-7 sm:p-8 flex flex-col justify-between hover:border-accent transition-all duration-300">
+            <div>
+              <div class="flex items-center justify-between mb-8">
+                <span class="font-anton text-5xl text-stroke-editorial">02</span>
+                <div class="w-12 h-12 rounded-xl border border-white/10 bg-white/[0.03] flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-offwhite transition-colors">
+                  <i data-lucide="pen-tool" class="w-6 h-6"></i>
+                </div>
+              </div>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-muted group-hover:text-accent transition-colors block mb-2">VISUAL IDENTITY</span>
+              <h3 class="font-oswald text-3xl uppercase text-offwhite tracking-wide mb-4">Graphic Design</h3>
+              <p class="text-sm text-muted leading-relaxed mb-6">
+                Bold editorial typography, poster composition, social media visual systems, high-contrast thumbnails, and clean brand assets built for visual clarity.
+              </p>
+            </div>
+
+            <div class="pt-5 border-t border-white/10 flex flex-wrap gap-2 font-mono text-[11px] text-offwhite/85">
+              <span class="px-2.5 py-1 rounded bg-white/[0.04] border border-white/10">Typography</span>
+              <span class="px-2.5 py-1 rounded bg-white/[0.04] border border-white/10">Poster Layout</span>
+              <span class="px-2.5 py-1 rounded bg-white/[0.04] border border-white/10">Visual Branding</span>
+            </div>
+          </article>
+
+          <!-- Skill 03: Web Design -->
+          <article class="reveal-up group rounded-2xl border border-white/15 bg-charcoal p-7 sm:p-8 flex flex-col justify-between hover:border-accent transition-all duration-300">
+            <div>
+              <div class="flex items-center justify-between mb-8">
+                <span class="font-anton text-5xl text-stroke-editorial">03</span>
+                <div class="w-12 h-12 rounded-xl border border-white/10 bg-white/[0.03] flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-offwhite transition-colors">
+                  <i data-lucide="layout-template" class="w-6 h-6"></i>
+                </div>
+              </div>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-muted group-hover:text-accent transition-colors block mb-2">DIGITAL INTERFACES</span>
+              <h3 class="font-oswald text-3xl uppercase text-offwhite tracking-wide mb-4">Web Design</h3>
+              <p class="text-sm text-muted leading-relaxed mb-6">
+                Responsive, grid-structured web layouts combining modern UI principles, accessible typography, and interactive frontend presentation across all viewports.
+              </p>
+            </div>
+
+            <div class="pt-5 border-t border-white/10 flex flex-wrap gap-2 font-mono text-[11px] text-offwhite/85">
+              <span class="px-2.5 py-1 rounded bg-white/[0.04] border border-white/10">Responsive UI</span>
+              <span class="px-2.5 py-1 rounded bg-white/[0.04] border border-white/10">HTML / CSS</span>
+              <span class="px-2.5 py-1 rounded bg-white/[0.04] border border-white/10">Grid Systems</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: MY GOALS ==================== -->
+    <section id="goals" class="py-20 sm:py-28 border-b border-white/[0.08] relative overflow-hidden">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.25em] text-accent block mb-2">04 // CAREER VISION</span>
+            <h2 class="font-anton text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-none">MY GOALS</h2>
+          </div>
+          <span class="font-mono text-xs uppercase tracking-widest text-muted">DIRECTION &amp; ROADMAP</span>
+        </div>
+
+        <div class="reveal-up rounded-2xl border border-accent/30 bg-gradient-to-br from-[#141010] via-charcoal to-obsidian p-7 sm:p-12 lg:p-14">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 font-mono text-xs text-accent uppercase tracking-widest">
+                <i data-lucide="target" class="w-3.5 h-3.5"></i>
+                <span>PRIMARY CAREER OBJECTIVE</span>
+              </div>
+
+              <h3 class="font-anton text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.95] text-offwhite">
+                ASPIRING PROFESSIONAL <span class="text-accent">VIDEO EDITOR</span>
+              </h3>
+
+              <p class="text-base sm:text-lg text-offwhite/90 leading-relaxed">
+                My ultimate goal is to master the art and craft of post-production—transforming raw footage into emotionally resonant, visually compelling stories for creators, brands, and cinema.
+              </p>
+
+              <p class="text-sm sm:text-base text-muted leading-relaxed">
+                By combining my eye for <span class="text-offwhite">Graphic Design</span> and <span class="text-offwhite">Web Design</span> with dedicated daily practice in editing technique, color theory, and sound design, I am building a disciplined creative foundation step by step during my academic journey toward HSC 2028 and beyond.
+              </p>
+            </div>
+
+            <div class="lg:col-span-5 space-y-4">
+              <div class="p-5 rounded-xl border border-white/10 bg-obsidian/80">
+                <div class="flex items-center justify-between font-mono text-xs text-accent mb-1.5">
+                  <span>PHASE 01 // FOUNDATION</span>
+                  <span>ACTIVE</span>
+                </div>
+                <h4 class="font-oswald text-xl uppercase text-offwhite">Master Core Post-Production</h4>
+                <p class="text-xs sm:text-sm text-muted mt-1">Refining cutting rhythm, clean typography overlays, and audio mixing workflows.</p>
+              </div>
+
+              <div class="p-5 rounded-xl border border-white/10 bg-obsidian/80">
+                <div class="flex items-center justify-between font-mono text-xs text-muted mb-1.5">
+                  <span>PHASE 02 // PORTFOLIO</span>
+                  <span>IN PROGRESS</span>
+                </div>
+                <h4 class="font-oswald text-xl uppercase text-offwhite">Build Original Showreels</h4>
+                <p class="text-xs sm:text-sm text-muted mt-1">Developing original documentary edits, commercial cuts, and motion-driven visual pieces.</p>
+              </div>
+
+              <div class="p-5 rounded-xl border border-white/10 bg-obsidian/80">
+                <div class="flex items-center justify-between font-mono text-xs text-muted mb-1.5">
+                  <span>PHASE 03 // INDUSTRY</span>
+                  <span>TARGET</span>
+                </div>
+                <h4 class="font-oswald text-xl uppercase text-offwhite">Professional Creative Career</h4>
+                <p class="text-xs sm:text-sm text-muted mt-1">Collaborating globally as a trusted professional video editor and visual designer.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 6: PROJECTS (SAMPLE PLACEHOLDERS) ==================== -->
+    <section id="projects" class="py-20 sm:py-28 border-b border-white/[0.08]">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.25em] text-accent block mb-2">05 // SELECTED SHOWCASE</span>
+            <h2 class="font-anton text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-none">PROJECTS</h2>
+          </div>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 font-mono text-[11px] uppercase tracking-widest text-amber-300">
+            <i data-lucide="info" class="w-3.5 h-3.5"></i>
+            <span>SAMPLE PLACEHOLDERS — DEMO SHOWCASE</span>
+          </span>
+        </div>
+
+        <p class="reveal-up text-sm text-muted max-w-2xl mb-12">
+          Note: The items below are clearly labeled <strong class="text-offwhite">Sample Placeholders</strong> demonstrating layout structure across Video Editing, Graphic Design, and Web Design until personal production files are uploaded.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+          <!-- Sample Project 1: Video Editing -->
+          <article class="reveal-up group rounded-2xl border border-white/15 bg-charcoal overflow-hidden flex flex-col justify-between hover:border-accent transition-all duration-300">
+            <div>
+              <!-- Visual Preview Header -->
+              <div class="relative aspect-video bg-gradient-to-br from-[#1f1214] via-[#121212] to-[#0a0a0a] p-6 flex flex-col justify-between border-b border-white/10 overflow-hidden">
+                <div class="flex items-center justify-between relative z-10">
+                  <span class="px-2.5 py-1 rounded bg-accent text-offwhite font-mono text-[10px] uppercase tracking-widest font-semibold">
+                    SAMPLE PLACEHOLDER
+                  </span>
+                  <span class="font-mono text-[11px] text-muted">01 // VIDEO</span>
+                </div>
+
+                <div class="my-auto flex items-center justify-center relative z-10">
+                  <div class="w-14 h-14 rounded-full border border-white/25 bg-obsidian/70 flex items-center justify-center group-hover:scale-110 group-hover:border-accent transition-all">
+                    <i data-lucide="play" class="w-6 h-6 text-accent fill-current ml-0.5"></i>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between font-mono text-[10px] text-muted uppercase tracking-widest relative z-10">
+                  <span>1080P // 24FPS SEQUENCE</span>
+                  <span>CONCEPT DEMO</span>
+                </div>
+              </div>
+
+              <div class="p-6 sm:p-7">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-accent block mb-2">VIDEO EDITING // SAMPLE</span>
+                <h3 class="font-oswald text-2xl sm:text-3xl uppercase text-offwhite tracking-wide mb-3">
+                  Cinematic Rhythm &amp; Cut Reel (Sample)
+                </h3>
+                <p class="text-sm text-muted leading-relaxed">
+                  A sample placeholder entry representing narrative pacing, beat-matched transitions, and dramatic color grading workflows in post-production.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 sm:px-7 pb-6 pt-3 flex items-center justify-between border-t border-white/10">
+              <span class="font-mono text-[11px] text-muted uppercase">STATUS: PLACEHOLDER</span>
+              <button
+                type="button"
+                class="project-detail-btn magnetic-target inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-offwhite hover:text-accent transition-colors"
+                data-title="Cinematic Rhythm & Cut Reel (Sample Placeholder)"
+                data-category="Video Editing — Sample Placeholder"
+                data-status="Sample Placeholder Item (Not a claimed completed client work)"
+                data-desc="This sample card demonstrates how Rabbi Hasan Shuvo's upcoming video editing reels, documentary cuts, and montage timelines will be presented with frame-rate specs, grading notes, and playback previews."
+              >
+                <span>INSPECT DETAILS</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Sample Project 2: Graphic Design -->
+          <article class="reveal-up group rounded-2xl border border-white/15 bg-charcoal overflow-hidden flex flex-col justify-between hover:border-accent transition-all duration-300">
+            <div>
+              <div class="relative aspect-video bg-gradient-to-br from-[#191918] via-[#111110] to-[#0a0a0a] p-6 flex flex-col justify-between border-b border-white/10 overflow-hidden">
+                <div class="flex items-center justify-between relative z-10">
+                  <span class="px-2.5 py-1 rounded bg-accent text-offwhite font-mono text-[10px] uppercase tracking-widest font-semibold">
+                    SAMPLE PLACEHOLDER
+                  </span>
+                  <span class="font-mono text-[11px] text-muted">02 // GRAPHIC</span>
+                </div>
+
+                <div class="my-auto flex items-center justify-center relative z-10">
+                  <div class="w-14 h-14 rounded-full border border-white/25 bg-obsidian/70 flex items-center justify-center group-hover:scale-110 group-hover:border-accent transition-all">
+                    <i data-lucide="layers" class="w-6 h-6 text-accent"></i>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between font-mono text-[10px] text-muted uppercase tracking-widest relative z-10">
+                  <span>EDITORIAL POSTER SERIES</span>
+                  <span>CONCEPT DEMO</span>
+                </div>
+              </div>
+
+              <div class="p-6 sm:p-7">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-accent block mb-2">GRAPHIC DESIGN // SAMPLE</span>
+                <h3 class="font-oswald text-2xl sm:text-3xl uppercase text-offwhite tracking-wide mb-3">
+                  Monochrome Editorial Poster Kit (Sample)
+                </h3>
+                <p class="text-sm text-muted leading-relaxed">
+                  A sample placeholder showcasing high-contrast typography, Swiss grid alignment, and bold poster composition for digital media.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 sm:px-7 pb-6 pt-3 flex items-center justify-between border-t border-white/10">
+              <span class="font-mono text-[11px] text-muted uppercase">STATUS: PLACEHOLDER</span>
+              <button
+                type="button"
+                class="project-detail-btn magnetic-target inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-offwhite hover:text-accent transition-colors"
+                data-title="Monochrome Editorial Poster Kit (Sample Placeholder)"
+                data-category="Graphic Design — Sample Placeholder"
+                data-status="Sample Placeholder Item (Not a claimed completed client work)"
+                data-desc="This sample placeholder illustrates the presentation format for future poster designs, YouTube thumbnails, sports graphics, and brand identity boards."
+              >
+                <span>INSPECT DETAILS</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Sample Project 3: Web Design -->
+          <article class="reveal-up group rounded-2xl border border-white/15 bg-charcoal overflow-hidden flex flex-col justify-between hover:border-accent transition-all duration-300">
+            <div>
+              <div class="relative aspect-video bg-gradient-to-br from-[#14171c] via-[#111111] to-[#0a0a0a] p-6 flex flex-col justify-between border-b border-white/10 overflow-hidden">
+                <div class="flex items-center justify-between relative z-10">
+                  <span class="px-2.5 py-1 rounded bg-accent text-offwhite font-mono text-[10px] uppercase tracking-widest font-semibold">
+                    SAMPLE PLACEHOLDER
+                  </span>
+                  <span class="font-mono text-[11px] text-muted">03 // WEB</span>
+                </div>
+
+                <div class="my-auto flex items-center justify-center relative z-10">
+                  <div class="w-14 h-14 rounded-full border border-white/25 bg-obsidian/70 flex items-center justify-center group-hover:scale-110 group-hover:border-accent transition-all">
+                    <i data-lucide="monitor" class="w-6 h-6 text-accent"></i>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between font-mono text-[10px] text-muted uppercase tracking-widest relative z-10">
+                  <span>RESPONSIVE UI ARCHITECTURE</span>
+                  <span>CONCEPT DEMO</span>
+                </div>
+              </div>
+
+              <div class="p-6 sm:p-7">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-accent block mb-2">WEB DESIGN // SAMPLE</span>
+                <h3 class="font-oswald text-2xl sm:text-3xl uppercase text-offwhite tracking-wide mb-3">
+                  Dark Editorial Portfolio Concept (Sample)
+                </h3>
+                <p class="text-sm text-muted leading-relaxed">
+                  A sample placeholder representing clean grid-based web design, responsive mobile adaptation, and interactive dark-mode user interfaces.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 sm:px-7 pb-6 pt-3 flex items-center justify-between border-t border-white/10">
+              <span class="font-mono text-[11px] text-muted uppercase">STATUS: PLACEHOLDER</span>
+              <button
+                type="button"
+                class="project-detail-btn magnetic-target inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-offwhite hover:text-accent transition-colors"
+                data-title="Dark Editorial Portfolio Concept (Sample Placeholder)"
+                data-category="Web Design — Sample Placeholder"
+                data-status="Sample Placeholder Item (Not a claimed completed client work)"
+                data-desc="This sample placeholder demonstrates responsive layout engineering, accessible typography hierarchy, and interactive frontend components."
+              >
+                <span>INSPECT DETAILS</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 7: ACHIEVEMENTS (FUTURE MILESTONE ARCHIVE) ==================== -->
+    <section id="achievements" class="py-20 sm:py-28 border-b border-white/[0.08]">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.25em] text-accent block mb-2">06 // HONORS &amp; CREDENTIALS</span>
+            <h2 class="font-anton text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-none">ACHIEVEMENTS</h2>
+          </div>
+          <span class="font-mono text-xs uppercase tracking-widest text-muted">VERIFIED ARCHIVE // READY FOR UPDATES</span>
+        </div>
+
+        <!-- Honest Empty-State / Future-Ready Archive Grid -->
+        <div class="reveal-up rounded-2xl border border-white/15 bg-charcoal/70 p-6 sm:p-10">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-white/10">
+            <div class="space-y-1">
+              <h3 class="font-oswald text-2xl uppercase text-offwhite">Certificates, Awards &amp; Milestones Archive</h3>
+              <p class="text-sm text-muted">
+                This section is structured to display official certificates, competition recognitions, and verified accomplishments as they are earned.
+              </p>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.03] font-mono text-[11px] uppercase tracking-widest text-offwhite shrink-0">
+              0 VERIFIED ENTRIES YET
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8">
+            <!-- Slot 01 -->
+            <div class="rounded-xl border border-dashed border-white/20 bg-obsidian/60 p-6 flex flex-col justify-between min-h-[190px]">
+              <div class="flex items-center justify-between text-muted">
+                <span class="font-mono text-[11px] uppercase tracking-widest">ARCHIVE SLOT // 01</span>
+                <i data-lucide="award" class="w-5 h-5 text-accent/70"></i>
+              </div>
+              <div class="my-4">
+                <h4 class="font-oswald text-lg uppercase text-offwhite/90">Video Editing &amp; Post-Production</h4>
+                <p class="font-mono text-xs text-muted mt-1">Reserved for upcoming course certifications and creative contest awards.</p>
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-accent">AWAITING VERIFIED RECORD</span>
+            </div>
+
+            <!-- Slot 02 -->
+            <div class="rounded-xl border border-dashed border-white/20 bg-obsidian/60 p-6 flex flex-col justify-between min-h-[190px]">
+              <div class="flex items-center justify-between text-muted">
+                <span class="font-mono text-[11px] uppercase tracking-widest">ARCHIVE SLOT // 02</span>
+                <i data-lucide="file-badge" class="w-5 h-5 text-accent/70"></i>
+              </div>
+              <div class="my-4">
+                <h4 class="font-oswald text-lg uppercase text-offwhite/90">Academic &amp; Co-Curricular Honors</h4>
+                <p class="font-mono text-xs text-muted mt-1">Reserved for Rajshahi Cantonment Public School &amp; College recognitions.</p>
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-accent">AWAITING VERIFIED RECORD</span>
+            </div>
+
+            <!-- Slot 03 -->
+            <div class="rounded-xl border border-dashed border-white/20 bg-obsidian/60 p-6 flex flex-col justify-between min-h-[190px]">
+              <div class="flex items-center justify-between text-muted">
+                <span class="font-mono text-[11px] uppercase tracking-widest">ARCHIVE SLOT // 03</span>
+                <i data-lucide="sparkles" class="w-5 h-5 text-accent/70"></i>
+              </div>
+              <div class="my-4">
+                <h4 class="font-oswald text-lg uppercase text-offwhite/90">Design &amp; Digital Media Milestones</h4>
+                <p class="font-mono text-xs text-muted mt-1">Reserved for future graphic design and web design accomplishments.</p>
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-accent">AWAITING VERIFIED RECORD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 8: HOBBIES & INTERESTS ==================== -->
+    <section id="hobbies" class="py-20 sm:py-28 border-b border-white/[0.08]">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.25em] text-accent block mb-2">07 // BEYOND THE TIMELINE</span>
+            <h2 class="font-anton text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-none">HOBBIES &amp; INTERESTS</h2>
+          </div>
+          <span class="font-mono text-xs uppercase tracking-widest text-muted">CREATIVE FUEL &amp; CURIOSITY</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Hobby 1: Technology -->
+          <div class="reveal-up rounded-2xl border border-white/15 bg-charcoal p-7 sm:p-8 hover:border-accent transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-accent mb-6">
+              <i data-lucide="cpu" class="w-6 h-6"></i>
+            </div>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-muted block mb-1">INTEREST 01</span>
+            <h3 class="font-oswald text-3xl uppercase text-offwhite mb-3">Technology</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Exploring modern editing hardware, digital software ecosystems, emerging creative tools, and how technology shapes modern media workflows.
+            </p>
+          </div>
+
+          <!-- Hobby 2: Designing -->
+          <div class="reveal-up rounded-2xl border border-white/15 bg-charcoal p-7 sm:p-8 hover:border-accent transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-accent mb-6">
+              <i data-lucide="palette" class="w-6 h-6"></i>
+            </div>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-muted block mb-1">INTEREST 02</span>
+            <h3 class="font-oswald text-3xl uppercase text-offwhite mb-3">Designing</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Experimenting with visual hierarchy, minimalist color palettes, typography pairings, and clean layouts for both screens and print posters.
+            </p>
+          </div>
+
+          <!-- Hobby 3: Movies -->
+          <div class="reveal-up rounded-2xl border border-white/15 bg-charcoal p-7 sm:p-8 hover:border-accent transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-accent mb-6">
+              <i data-lucide="film" class="w-6 h-6"></i>
+            </div>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-muted block mb-1">INTEREST 03</span>
+            <h3 class="font-oswald text-3xl uppercase text-offwhite mb-3">Movies</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Studying cinema framing, dramatic lighting, scene transitions, and how great editors build tension and emotion frame by frame.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 9: FAVOURITE SPORT — FOOTBALL ==================== -->
+    <section id="sport" class="py-20 sm:py-28 border-b border-white/[0.08] relative overflow-hidden">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="reveal-up rounded-2xl border border-white/15 bg-gradient-to-r from-charcoal via-[#131312] to-obsidian p-7 sm:p-12 lg:p-14 relative overflow-hidden">
+          <!-- Decorative Architectural Pitch Lines -->
+          <div class="absolute right-6 top-1/2 -translate-y-1/2 w-64 h-64 sm:w-80 sm:h-80 rounded-full border border-white/[0.06] pointer-events-none"></div>
+          <div class="absolute right-20 top-1/2 -translate-y-1/2 w-36 h-36 rounded-full border border-accent/20 pointer-events-none"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+            <div class="lg:col-span-8 space-y-5">
+              <span class="font-mono text-xs uppercase tracking-[0.25em] text-accent block">08 // FAVOURITE SPORT</span>
+              <h2 class="font-anton text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-none text-offwhite">
+                FOOTBALL
+              </h2>
+              <p class="font-oswald text-xl sm:text-2xl uppercase tracking-wide text-offwhite/90">
+                Tempo, teamwork, split-second vision, and relentless discipline on the pitch.
+              </p>
+              <p class="text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
+                Football is more than a favourite pastime—it teaches spatial awareness, timing, and composure under pressure. Just like building a tight video edit, great football relies on rhythm, transition speed, and cohesive team execution.
+              </p>
+            </div>
+
+            <div class="lg:col-span-4 flex lg:justify-end">
+              <div class="w-full max-w-xs rounded-2xl border border-white/15 bg-obsidian/90 p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs uppercase tracking-widest text-accent">PASSION INDEX</span>
+                  <!-- Custom Inline SVG Football Icon -->
+                  <svg class="w-7 h-7 text-offwhite" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polygon points="12 7 15.8 9.8 14.3 14.2 9.7 14.2 8.2 9.8"></polygon>
+                    <line x1="12" y1="2" x2="12" y2="7"></line>
+                    <line x1="21.5" y1="9" x2="15.8" y2="9.8"></line>
+                    <line x1="18" y1="20" x2="14.3" y2="14.2"></line>
+                    <line x1="6" y1="20" x2="9.7" y2="14.2"></line>
+                    <line x1="2.5" y1="9" x2="8.2" y2="9.8"></line>
+                  </svg>
+                </div>
+                <div class="border-t border-white/10 pt-4 space-y-2 font-mono text-xs">
+                  <div class="flex justify-between">
+                    <span class="text-muted">SPORT</span>
+                    <span class="text-offwhite">FOOTBALL</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-muted">CORE VALUES</span>
+                    <span class="text-offwhite">TIMING &amp; VISION</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-muted">INSPIRATION</span>
+                    <span class="text-accent">MATCHDAY ENERGY</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 10: PERSONAL GALLERY ==================== -->
+    <section id="gallery" class="py-20 sm:py-28 border-b border-white/[0.08]">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.25em] text-accent block mb-2">09 // VISUAL FRAMES</span>
+            <h2 class="font-anton text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-none">PERSONAL GALLERY</h2>
+          </div>
+          <span class="font-mono text-xs uppercase tracking-widest text-muted">CLICK ANY FRAME TO OPEN LIGHTBOX</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Gallery Item 01: Local Profile Photo Slot -->
+          <button
+            type="button"
+            class="gallery-item reveal-up group text-left rounded-2xl border border-white/15 bg-charcoal p-3 hover:border-accent transition-all focus:outline-none"
+            data-src="images/profile.jpg"
+            data-title="Frame 01 — Rabbi Hasan Shuvo (Portrait Slot)"
+            data-caption="Replaceable local portrait file at images/profile.jpg."
+          >
+            <div class="portrait-vignette rounded-xl aspect-[4/5] w-full flex items-center justify-center relative">
+              <img
+                src="images/profile.jpg"
+                alt="Rabbi Hasan Shuvo Gallery Portrait"
+                class="w-full h-full object-cover relative z-[2] grayscale group-hover:grayscale-0 transition-all duration-500"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden absolute inset-0 z-[2] flex flex-col items-center justify-center p-5 text-center bg-[#141413]">
+                <i data-lucide="image" class="w-8 h-8 text-accent mb-2"></i>
+                <span class="font-mono text-[11px] uppercase text-offwhite">PORTRAIT FRAME 01</span>
+                <span class="font-mono text-[10px] text-muted mt-1">images/profile.jpg</span>
+              </div>
+              <div class="absolute bottom-3 left-3 right-3 z-[4] flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-offwhite bg-obsidian/80 px-3 py-1.5 rounded-lg">
+                <span>01 // PORTRAIT</span>
+                <i data-lucide="maximize-2" class="w-3 h-3 text-accent"></i>
+              </div>
+            </div>
+          </button>
+
+          <!-- Gallery Item 02: Editing Workspace Concept Frame -->
+          <button
+            type="button"
+            class="gallery-item reveal-up group text-left rounded-2xl border border-white/15 bg-charcoal p-3 hover:border-accent transition-all focus:outline-none"
+            data-src=""
+            data-title="Frame 02 — Post-Production Timeline Study (Placeholder)"
+            data-caption="Visual archive slot for behind-the-scenes editing workspace & timeline snapshots."
+          >
+            <div class="rounded-xl aspect-[4/5] w-full bg-gradient-to-b from-[#1a1314] to-[#0c0c0b] p-5 flex flex-col justify-between relative overflow-hidden">
+              <div class="flex items-center justify-between font-mono text-[10px] text-accent uppercase tracking-widest">
+                <span>PLACEHOLDER SLOT</span>
+                <span>24FPS</span>
+              </div>
+              <div class="my-auto text-center space-y-2">
+                <div class="w-12 h-12 mx-auto rounded-full border border-white/15 flex items-center justify-center text-accent group-hover:scale-110 transition-transform">
+                  <i data-lucide="sliders" class="w-5 h-5"></i>
+                </div>
+                <p class="font-oswald text-lg uppercase text-offwhite">EDITING SUITE</p>
+                <p class="font-mono text-[10px] text-muted">TIMELINE &amp; COLOR WORKSPACE</p>
+              </div>
+              <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-offwhite bg-obsidian/80 px-3 py-1.5 rounded-lg border border-white/10">
+                <span>02 // WORKSPACE</span>
+                <i data-lucide="maximize-2" class="w-3 h-3 text-accent"></i>
+              </div>
+            </div>
+          </button>
+
+          <!-- Gallery Item 03: Rajshahi Campus & City Frame -->
+          <button
+            type="button"
+            class="gallery-item reveal-up group text-left rounded-2xl border border-white/15 bg-charcoal p-3 hover:border-accent transition-all focus:outline-none"
+            data-src=""
+            data-title="Frame 03 — Rajshahi, Bangladesh (Placeholder)"
+            data-caption="Visual archive slot for campus life at Rajshahi Cantonment Public School & College."
+          >
+            <div class="rounded-xl aspect-[4/5] w-full bg-gradient-to-b from-[#171716] to-[#0b0b0a] p-5 flex flex-col justify-between relative overflow-hidden">
+              <div class="flex items-center justify-between font-mono text-[10px] text-muted uppercase tracking-widest">
+                <span>PLACEHOLDER SLOT</span>
+                <span>BD // 6000</span>
+              </div>
+              <div class="my-auto text-center space-y-2">
+                <div class="w-12 h-12 mx-auto rounded-full border border-white/15 flex items-center justify-center text-accent group-hover:scale-110 transition-transform">
+                  <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </div>
+                <p class="font-oswald text-lg uppercase text-offwhite">RAJSHAHI</p>
+                <p class="font-mono text-[10px] text-muted">CAMPUS &amp; CITY ARCHIVE</p>
+              </div>
+              <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-offwhite bg-obsidian/80 px-3 py-1.5 rounded-lg border border-white/10">
+                <span>03 // RAJSHAHI</span>
+                <i data-lucide="maximize-2" class="w-3 h-3 text-accent"></i>
+              </div>
+            </div>
+          </button>
+
+          <!-- Gallery Item 04: Matchday Football Frame -->
+          <button
+            type="button"
+            class="gallery-item reveal-up group text-left rounded-2xl border border-white/15 bg-charcoal p-3 hover:border-accent transition-all focus:outline-none"
+            data-src=""
+            data-title="Frame 04 — Football Matchday Moments (Placeholder)"
+            data-caption="Visual archive slot for football moments and sports photography."
+          >
+            <div class="rounded-xl aspect-[4/5] w-full bg-gradient-to-b from-[#131815] to-[#0b0b0a] p-5 flex flex-col justify-between relative overflow-hidden">
+              <div class="flex items-center justify-between font-mono text-[10px] text-muted uppercase tracking-widest">
+                <span>PLACEHOLDER SLOT</span>
+                <span>PITCH</span>
+              </div>
+              <div class="my-auto text-center space-y-2">
+                <div class="w-12 h-12 mx-auto rounded-full border border-white/15 flex items-center justify-center text-accent group-hover:scale-110 transition-transform">
+                  <i data-lucide="trophy" class="w-5 h-5"></i>
+                </div>
+                <p class="font-oswald text-lg uppercase text-offwhite">FOOTBALL</p>
+                <p class="font-mono text-[10px] text-muted">MATCHDAY &amp; TEAM SPIRIT</p>
+              </div>
+              <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-offwhite bg-obsidian/80 px-3 py-1.5 rounded-lg border border-white/10">
+                <span>04 // FOOTBALL</span>
+                <i data-lucide="maximize-2" class="w-3 h-3 text-accent"></i>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 11: CONTACT ==================== -->
+    <section id="contact" class="py-20 sm:py-28">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.25em] text-accent block mb-2">10 // START A CONVERSATION</span>
+            <h2 class="font-anton text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-none">CONTACT</h2>
+          </div>
+          <span class="font-mono text-xs uppercase tracking-widest text-muted">RAJSHAHI, BANGLADESH // DIRECT DISPATCH</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <!-- Left Column: Editable Social & Contact Placeholders -->
+          <div class="reveal-up lg:col-span-5 space-y-6">
+            <p class="font-oswald text-2xl sm:text-3xl uppercase text-offwhite leading-snug">
+              Have a video editing idea, design collaboration, or creative inquiry?
+            </p>
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              Use the direct contact form to compose a message in your default email application, or connect via the social channels below.
+            </p>
+
+            <!-- Editable Social Links (Update href & display text easily) -->
+            <div class="space-y-3 pt-2" id="social-links-container">
+              <!-- GMAIL PLACEHOLDER -->
+              <a
+                href="mailto:rabbihasanshuvo.placeholder@gmail.com"
+                data-email="rabbihasanshuvo.placeholder@gmail.com"
+                id="editable-gmail-link"
+                class="magnetic-target flex items-center justify-between p-4 rounded-xl border border-white/15 bg-charcoal hover:border-accent transition-all group"
+              >
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-lg bg-accent/15 border border-accent/30 flex items-center justify-center text-accent">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-muted block">GMAIL (EDITABLE PLACEHOLDER)</span>
+                    <span class="font-mono text-xs sm:text-sm text-offwhite group-hover:text-accent transition-colors">rabbihasanshuvo.placeholder@gmail.com</span>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted group-hover:text-accent"></i>
+              </a>
+
+              <!-- FACEBOOK PLACEHOLDER -->
+              <a
+                href="https://facebook.com/your-profile-placeholder"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="magnetic-target flex items-center justify-between p-4 rounded-xl border border-white/15 bg-charcoal hover:border-accent transition-all group"
+              >
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center text-offwhite group-hover:text-accent transition-colors">
+                    <i data-lucide="facebook" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-muted block">FACEBOOK (EDITABLE PLACEHOLDER)</span>
+                    <span class="font-mono text-xs sm:text-sm text-offwhite group-hover:text-accent transition-colors">facebook.com/your-profile-placeholder</span>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted group-hover:text-accent"></i>
+              </a>
+
+              <!-- INSTAGRAM PLACEHOLDER -->
+              <a
+                href="https://instagram.com/your-handle-placeholder"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="magnetic-target flex items-center justify-between p-4 rounded-xl border border-white/15 bg-charcoal hover:border-accent transition-all group"
+              >
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center text-offwhite group-hover:text-accent transition-colors">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-muted block">INSTAGRAM (EDITABLE PLACEHOLDER)</span>
+                    <span class="font-mono text-xs sm:text-sm text-offwhite group-hover:text-accent transition-colors">@your-handle-placeholder</span>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted group-hover:text-accent"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Functional Mailto Contact Form -->
+          <div class="reveal-up lg:col-span-7">
+            <form id="portfolio-contact-form" class="rounded-2xl border border-white/15 bg-charcoal p-6 sm:p-9 space-y-5">
+              <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <span class="font-mono text-xs uppercase tracking-widest text-offwhite">COMPOSE DIRECT EMAIL</span>
+                <span class="font-mono text-[11px] text-accent">MAILTO CLIENT READY</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="sender-name" class="block font-mono text-[11px] uppercase tracking-widest text-muted mb-2">YOUR NAME *</label>
+                  <input
+                    type="text"
+                    id="sender-name"
+                    name="name"
+                    required
+                    placeholder="Enter your name"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-offwhite placeholder:text-muted/50 text-sm focus:outline-none focus:border-accent transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label for="sender-email" class="block font-mono text-[11px] uppercase tracking-widest text-muted mb-2">YOUR EMAIL *</label>
+                  <input
+                    type="email"
+                    id="sender-email"
+                    name="email"
+                    required
+                    placeholder="you@example.com"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-offwhite placeholder:text-muted/50 text-sm focus:outline-none focus:border-accent transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="email-subject" class="block font-mono text-[11px] uppercase tracking-widest text-muted mb-2">SUBJECT / PROJECT TYPE *</label>
+                <select
+                  id="email-subject"
+                  name="subject"
+                  class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-offwhite text-sm focus:outline-none focus:border-accent transition-colors"
+                >
+                  <option value="Video Editing Inquiry">Video Editing Inquiry</option>
+                  <option value="Graphic Design Collaboration">Graphic Design Collaboration</option>
+                  <option value="Web Design Project">Web Design Project</option>
+                  <option value="General Message">General Message</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="email-message" class="block font-mono text-[11px] uppercase tracking-widest text-muted mb-2">MESSAGE *</label>
+                <textarea
+                  id="email-message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Write your message for Rabbi Hasan Shuvo..."
+                  class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 text-offwhite placeholder:text-muted/50 text-sm focus:outline-none focus:border-accent transition-colors resize-y"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                <p id="form-feedback" class="font-mono text-xs text-muted">
+                  Opens your default mail app with pre-filled details.
+                </p>
+                <button
+                  type="submit"
+                  class="magnetic-target inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-accent text-offwhite font-mono text-xs uppercase tracking-widest font-medium hover:brightness-110 transition-all shrink-0"
+                >
+                  <span>PREPARE EMAIL</span>
+                  <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== SECTION 12: FOOTER ==================== -->
+  <footer class="relative z-10 border-t border-white/10 bg-[#070707] pt-14 pb-28 sm:pb-24">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-10 border-b border-white/10">
+        <div>
+          <a href="#home" class="font-anton text-3xl sm:text-4xl uppercase tracking-wider text-offwhite">
+            RABBI HASAN <span class="text-accent">SHUVO</span>
+          </a>
+          <p class="font-mono text-xs text-muted uppercase tracking-widest mt-2">
+            ASPIRING PROFESSIONAL VIDEO EDITOR // RAJSHAHI, BANGLADESH
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            id="back-to-top-btn"
+            class="magnetic-target inline-flex items-center gap-2.5 px-5 py-3 rounded-full border border-white/15 bg-white/[0.03] text-offwhite font-mono text-xs uppercase tracking-widest hover:border-accent hover:text-accent transition-all"
+          >
+            <span>BACK TO TOP</span>
+            <i data-lucide="arrow-up" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-muted uppercase tracking-widest">
+        <span>&copy; <span id="current-year">2026</span> RABBI HASAN SHUVO. ALL RIGHTS RESERVED.</span>
+        <span>RAJSHAHI CANTONMENT PUBLIC SCHOOL &amp; COLLEGE // HSC 2028</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING NAVIGATION DOCK (DESKTOP) ==================== -->
+  <nav aria-label="Floating Section Dock" class="floating-dock hidden lg:flex fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-3 py-2 rounded-full items-center gap-1">
+    <a href="#home" data-section="home" class="dock-link px-3 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-offwhite bg-accent transition-all">HOME</a>
+    <a href="#about" data-section="about" class="dock-link px-3 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-muted hover:text-offwhite transition-all">ABOUT</a>
+    <a href="#education" data-section="education" class="dock-link px-3 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-muted hover:text-offwhite transition-all">EDU</a>
+    <a href="#skills" data-section="skills" class="dock-link px-3 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-muted hover:text-offwhite transition-all">SKILLS</a>
+    <a href="#goals" data-section="goals" class="dock-link px-3 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-muted hover:text-offwhite transition-all">GOALS</a>
+    <a href="#projects" data-section="projects" class="dock-link px-3 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-muted hover:text-offwhite transition-all">PROJECTS</a>
+    <a href="#achievements" data-section="achievements" class="dock-link px-3 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-muted hover:text-offwhite transition-all">AWARDS</a>
+    <a href="#hobbies" data-section="hobbies" class="dock-link px-3 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-muted hover:text-offwhite transition-all">HOBBIES</a>
+    <a href="#sport" data-section="sport" class="dock-link px-3 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-muted hover:text-offwhite transition-all">FOOTBALL</a>
+    <a href="#gallery" data-section="gallery" class="dock-link px-3 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-muted hover:text-offwhite transition-all">GALLERY</a>
+    <a href="#contact" data-section="contact" class="dock-link px-3 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-muted hover:text-offwhite transition-all">CONTACT</a>
+  </nav>
+
+  <!-- ==================== MODAL 1: INTERACTIVE CONTACT MODAL ==================== -->
+  <div id="contact-modal" class="fixed inset-0 z-[9995] hidden items-center justify-center p-4 sm:p-6 bg-obsidian/90 backdrop-blur-lg" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+    <div class="w-full max-w-lg rounded-2xl border border-white/15 bg-charcoal p-6 sm:p-8 shadow-2xl relative">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-accent block">QUICK DISPATCH</span>
+          <h3 id="contact-modal-title" class="font-anton text-2xl sm:text-3xl uppercase text-offwhite tracking-wide">MESSAGE RABBI HASAN SHUVO</h3>
+        </div>
+        <button type="button" id="close-contact-modal" aria-label="Close Contact Modal" class="p-2 rounded-full border border-white/15 text-muted hover:text-offwhite hover:border-accent">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="modal-contact-form" class="space-y-4">
+        <div>
+          <label for="modal-name" class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">YOUR NAME *</label>
+          <input type="text" id="modal-name" required placeholder="Your full name" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-offwhite text-sm focus:outline-none focus:border-accent" />
+        </div>
+        <div>
+          <label for="modal-email" class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">YOUR EMAIL *</label>
+          <input type="email" id="modal-email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-offwhite text-sm focus:outline-none focus:border-accent" />
+        </div>
+        <div>
+          <label for="modal-message" class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">MESSAGE *</label>
+          <textarea id="modal-message" rows="3" required placeholder="Tell me about your project or inquiry..." class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-offwhite text-sm focus:outline-none focus:border-accent"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" id="cancel-contact-modal" class="px-4 py-2.5 rounded-full border border-white/15 font-mono text-xs uppercase tracking-widest text-muted hover:text-offwhite">
+            CANCEL
+          </button>
+          <button type="submit" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-accent text-offwhite font-mono text-xs uppercase tracking-widest hover:brightness-110">
+            <span>OPEN EMAIL CLIENT</span>
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: PROJECT SAMPLE INSPECTOR MODAL ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-[9995] hidden items-center justify-center p-4 sm:p-6 bg-obsidian/90 backdrop-blur-lg" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+    <div class="w-full max-w-lg rounded-2xl border border-white/15 bg-charcoal p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4 mb-5">
+        <div>
+          <span id="project-modal-category" class="font-mono text-[10px] uppercase tracking-widest text-accent block mb-1">CATEGORY</span>
+          <h3 id="project-modal-title" class="font-oswald text-2xl sm:text-3xl uppercase text-offwhite">Project Title</h3>
+        </div>
+        <button type="button" id="close-project-modal" aria-label="Close Project Modal" class="p-2 rounded-full border border-white/15 text-muted hover:text-offwhite hover:border-accent">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div class="px-3.5 py-2 rounded-lg bg-amber-500/10 border border-amber-500/30 font-mono text-xs text-amber-300" id="project-modal-status">
+          Sample Placeholder
+        </div>
+        <p id="project-modal-desc" class="text-sm sm:text-base text-muted leading-relaxed">
+          Description goes here.
+        </p>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-white/10 flex justify-end">
+        <button type="button" id="done-project-modal" class="px-5 py-2.5 rounded-full bg-accent text-offwhite font-mono text-xs uppercase tracking-widest">
+          CLOSE PREVIEW
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: GALLERY IMAGE LIGHTBOX ==================== -->
+  <div id="gallery-lightbox" class="fixed inset-0 z-[9996] hidden items-center justify-center p-4 sm:p-8 bg-obsidian/95 backdrop-blur-xl" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="w-full max-w-2xl rounded-2xl border border-white/15 bg-charcoal p-4 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+        <h3 id="lightbox-title" class="font-oswald text-lg sm:text-xl uppercase text-offwhite">Gallery Frame</h3>
+        <button type="button" id="close-lightbox" aria-label="Close Lightbox" class="p-2 rounded-full border border-white/15 text-muted hover:text-offwhite hover:border-accent">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="rounded-xl bg-obsidian border border-white/10 aspect-[4/3] w-full flex items-center justify-center overflow-hidden relative">
+        <img id="lightbox-img" src="" alt="Gallery Lightbox Preview" class="hidden w-full h-full object-contain" />
+        <div id="lightbox-placeholder" class="flex flex-col items-center justify-center p-8 text-center">
+          <div class="w-16 h-16 rounded-full border border-dashed border-accent/60 flex items-center justify-center mb-4 bg-accent/5">
+            <i data-lucide="image" class="w-7 h-7 text-accent"></i>
+          </div>
+          <span class="font-mono text-xs uppercase tracking-widest text-accent">GALLERY ARCHIVE FRAME</span>
+          <p class="font-oswald text-xl uppercase text-offwhite mt-1">RABBI HASAN SHUVO</p>
+        </div>
+      </div>
+
+      <p id="lightbox-caption" class="font-mono text-xs text-muted mt-4">
+        Caption text.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Initialize Lucide Icons
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      // Set current year in footer
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // 2. Split-Character Hero Heading Generator
+      const splitWords = document.querySelectorAll('.split-word');
+      let charIndex = 0;
+      splitWords.forEach((wordEl) => {
+        const rawText = wordEl.getAttribute('data-text') || wordEl.textContent;
+        wordEl.innerHTML = '';
+        for (const ch of rawText) {
+          const span = document.createElement('span');
+          span.className = 'split-char';
+          span.style.transitionDelay = `${charIndex * 32}ms`;
+          span.textContent = ch === ' ' ? '\u00A0' : ch;
+          wordEl.appendChild(span);
+          charIndex++;
+        }
+      });
+
+      // 3. Cinematic Preloader Sequence
+      const preloader = document.getElementById('preloader');
+      const preloaderBar = document.getElementById('preloader-bar');
+      const preloaderCounter = document.getElementById('preloader-counter');
+      let progress = 0;
+
+      const finishPreloader = () => {
+        if (preloader) {
+          preloader.classList.add('preloader-hidden');
+        }
+        document.body.classList.add('hero-loaded');
+      };
+
+      const loaderTimer = setInterval(() => {
+        progress += Math.floor(Math.random() * 18) + 12;
+        if (progress >= 100) {
+          progress = 100;
+          clearInterval(loaderTimer);
+          if (preloaderBar) preloaderBar.style.width = '100%';
+          if (preloaderCounter) preloaderCounter.textContent = '100%';
+          setTimeout(finishPreloader, 240);
+        } else {
+          if (preloaderBar) preloaderBar.style.width = `${progress}%`;
+          if (preloaderCounter) preloaderCounter.textContent = `${String(progress).padStart(2, '0')}%`;
+        }
+      }, 45);
+
+      // Safety fallback in case timers are throttled
+      setTimeout(finishPreloader, 2200);
+
+      // 4. Live Dhaka / Bangladesh Clock (Asia/Dhaka)
+      const clockDesktop = document.getElementById('live-clock');
+      const clockMobile = document.getElementById('live-clock-mobile');
+
+      function updateBangladeshClock() {
+        try {
+          const now = new Date();
+          const formatter = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Dhaka',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false,
+          });
+          const formatted = `${formatter.format(now)} BST`;
+          if (clockDesktop) clockDesktop.textContent = formatted;
+          if (clockMobile) clockMobile.textContent = formatted;
+        } catch (err) {
+          const fallback = new Date().toTimeString().slice(0, 8) + ' BST';
+          if (clockDesktop) clockDesktop.textContent = fallback;
+          if (clockMobile) clockMobile.textContent = fallback;
+        }
+      }
+      updateBangladeshClock();
+      setInterval(updateBangladeshClock, 1000);
+
+      // 5. Accent Theme Switcher (Default: #E11D2E)
+      const accentButtons = document.querySelectorAll('.accent-btn');
+      accentButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selectedColor = btn.getAttribute('data-accent');
+          if (!selectedColor) return;
+          document.documentElement.style.setProperty('--accent-color', selectedColor);
+
+          accentButtons.forEach((b) => {
+            b.classList.remove('ring-2', 'ring-offwhite', 'ring-offset-2', 'ring-offset-obsidian');
+            b.classList.add('opacity-70');
+          });
+          btn.classList.add('ring-2', 'ring-offwhite', 'ring-offset-2', 'ring-offset-obsidian');
+          btn.classList.remove('opacity-70');
+        });
+      });
+
+      // 6. Scroll Progress Bar & Floating Dock Active State
+      const scrollProgress = document.getElementById('scroll-progress');
+      const sections = document.querySelectorAll('main section[id]');
+      const dockLinks = document.querySelectorAll('.dock-link');
+
+      function handleScroll() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrolledPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        if (scrollProgress) {
+          scrollProgress.style.width = `${Math.min(100, Math.max(0, scrolledPercent))}%`;
+        }
+
+        // Highlight active section in floating dock
+        let currentSectionId = 'home';
+        sections.forEach((sec) => {
+          const top = sec.offsetTop - 220;
+          if (scrollTop >= top) {
+            currentSectionId = sec.getAttribute('id');
+          }
+        });
+
+        dockLinks.forEach((link) => {
+          const targetSec = link.getAttribute('data-section');
+          if (targetSec === currentSectionId) {
+            link.classList.add('bg-accent', 'text-offwhite');
+            link.classList.remove('text-muted');
+          } else {
+            link.classList.remove('bg-accent', 'text-offwhite');
+            link.classList.add('text-muted');
+          }
+        });
+      }
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // 7. Reveal-on-Scroll IntersectionObserver
+      const revealEls = document.querySelectorAll('.reveal-up');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // 8. Custom Magnetic Cursor & Hero Mouse Parallax (Desktop Pointer)
+      const cursorDot = document.getElementById('cursor-dot');
+      const cursorRing = document.getElementById('cursor-ring');
+      const heroParallaxCard = document.getElementById('hero-parallax-card');
+      const isDesktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      if (isDesktopPointer && cursorDot && cursorRing) {
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let ringX = mouseX;
+        let ringY = mouseY;
+
+        window.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          cursorDot.style.left = `${mouseX}px`;
+          cursorDot.style.top = `${mouseY}px`;
+
+          // Subtle Hero Parallax
+          if (heroParallaxCard && window.scrollY < window.innerHeight) {
+            const offsetX = (mouseX / window.innerWidth - 0.5) * 14;
+            const offsetY = (mouseY / window.innerHeight - 0.5) * 14;
+            heroParallaxCard.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
+          }
+        });
+
+        const animateCursorRing = () => {
+          ringX += (mouseX - ringX) * 0.18;
+          ringY += (mouseY - ringY) * 0.18;
+          cursorRing.style.left = `${ringX}px`;
+          cursorRing.style.top = `${ringY}px`;
+          requestAnimationFrame(animateCursorRing);
+        };
+        animateCursorRing();
+
+        // Magnetic hover expansion on interactive elements
+        const interactiveTargets = document.querySelectorAll('a, button, input, textarea, select, .magnetic-target');
+        interactiveTargets.forEach((target) => {
+          target.addEventListener('mouseenter', () => cursorRing.classList.add('cursor-hover'));
+          target.addEventListener('mouseleave', () => cursorRing.classList.remove('cursor-hover'));
+        });
+      }
+
+      // 9. Mobile Navigation Drawer
+      const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
+      const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+      const mobileMenuClose = document.getElementById('mobile-menu-close');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      const openMobileMenu = () => {
+        if (!mobileMenuDrawer) return;
+        mobileMenuDrawer.classList.remove('hidden');
+        mobileMenuDrawer.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeMobileMenu = () => {
+        if (!mobileMenuDrawer) return;
+        mobileMenuDrawer.classList.add('hidden');
+        mobileMenuDrawer.classList.remove('flex');
+        document.body.style.overflow = '';
+      };
+
+      if (mobileMenuToggle) mobileMenuToggle.addEventListener('click', openMobileMenu);
+      if (mobileMenuClose) mobileMenuClose.addEventListener('click', closeMobileMenu);
+      mobileNavLinks.forEach((link) => link.addEventListener('click', closeMobileMenu));
+
+      // 10. Interactive Contact Modal
+      const contactModal = document.getElementById('contact-modal');
+      const openContactModalBtn = document.getElementById('open-contact-modal-btn');
+      const heroContactBtn = document.getElementById('hero-contact-btn');
+      const mobileContactTrigger = document.getElementById('mobile-contact-trigger');
+      const closeContactModalBtn = document.getElementById('close-contact-modal');
+      const cancelContactModalBtn = document.getElementById('cancel-contact-modal');
+
+      const showContactModal = () => {
+        closeMobileMenu();
+        if (!contactModal) return;
+        contactModal.classList.remove('hidden');
+        contactModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const hideContactModal = () => {
+        if (!contactModal) return;
+        contactModal.classList.add('hidden');
+        contactModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      };
+
+      if (openContactModalBtn) openContactModalBtn.addEventListener('click', showContactModal);
+      if (heroContactBtn) heroContactBtn.addEventListener('click', showContactModal);
+      if (mobileContactTrigger) mobileContactTrigger.addEventListener('click', showContactModal);
+      if (closeContactModalBtn) closeContactModalBtn.addEventListener('click', hideContactModal);
+      if (cancelContactModalBtn) cancelContactModalBtn.addEventListener('click', hideContactModal);
+      if (contactModal) {
+        contactModal.addEventListener('click', (e) => {
+          if (e.target === contactModal) hideContactModal();
+        });
+      }
+
+      // 11. Functional Mailto Contact Forms (Main Section Form & Modal Form)
+      function launchMailto(name, email, subject, message) {
+        const gmailLinkEl = document.getElementById('editable-gmail-link');
+        const recipient = (gmailLinkEl && gmailLinkEl.getAttribute('data-email')) || 'rabbihasanshuvo.placeholder@gmail.com';
+        const fullSubject = encodeURIComponent(`[Portfolio Inquiry] ${subject} — from ${name}`);
+        const fullBody = encodeURIComponent(
+          `Hello Rabbi Hasan Shuvo,\n\n` +
+          `Name: ${name}\n` +
+          `Email: ${email}\n` +
+          `Topic: ${subject}\n\n` +
+          `Message:\n${message}\n\n` +
+          `— Sent from Rabbi Hasan Shuvo Portfolio Website`
+        );
+        window.location.href = `mailto:${recipient}?subject=${fullSubject}&body=${fullBody}`;
+      }
+
+      const mainContactForm = document.getElementById('portfolio-contact-form');
+      const formFeedback = document.getElementById('form-feedback');
+      if (mainContactForm) {
+        mainContactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('sender-name').value.trim();
+          const email = document.getElementById('sender-email').value.trim();
+          const subject = document.getElementById('email-subject').value.trim();
+          const message = document.getElementById('email-message').value.trim();
+
+          if (!name || !email || !message) return;
+          if (formFeedback) {
+            formFeedback.textContent = 'Launching your default email client...';
+            formFeedback.classList.add('text-accent');
+          }
+          launchMailto(name, email, subject, message);
+        });
+      }
+
+      const modalContactForm = document.getElementById('modal-contact-form');
+      if (modalContactForm) {
+        modalContactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('modal-name').value.trim();
+          const email = document.getElementById('modal-email').value.trim();
+          const message = document.getElementById('modal-message').value.trim();
+
+          if (!name || !email || !message) return;
+          launchMailto(name, email, 'Direct Portfolio Inquiry', message);
+          hideContactModal();
+        });
+      }
+
+      // 12. Project Sample Details Modal
+      const projectModal = document.getElementById('project-modal');
+      const projectDetailBtns = document.querySelectorAll('.project-detail-btn');
+      const closeProjectModalBtn = document.getElementById('close-project-modal');
+      const doneProjectModalBtn = document.getElementById('done-project-modal');
+
+      const hideProjectModal = () => {
+        if (!projectModal) return;
+        projectModal.classList.add('hidden');
+        projectModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      };
+
+      projectDetailBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const title = btn.getAttribute('data-title') || '';
+          const category = btn.getAttribute('data-category') || '';
+          const status = btn.getAttribute('data-status') || '';
+          const desc = btn.getAttribute('data-desc') || '';
+
+          document.getElementById('project-modal-title').textContent = title;
+          document.getElementById('project-modal-category').textContent = category;
+          document.getElementById('project-modal-status').textContent = status;
+          document.getElementById('project-modal-desc').textContent = desc;
+
+          projectModal.classList.remove('hidden');
+          projectModal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      if (closeProjectModalBtn) closeProjectModalBtn.addEventListener('click', hideProjectModal);
+      if (doneProjectModalBtn) doneProjectModalBtn.addEventListener('click', hideProjectModal);
+      if (projectModal) {
+        projectModal.addEventListener('click', (e) => {
+          if (e.target === projectModal) hideProjectModal();
+        });
+      }
+
+      // 13. Gallery Image Lightbox
+      const galleryLightbox = document.getElementById('gallery-lightbox');
+      const galleryItems = document.querySelectorAll('.gallery-item');
+      const closeLightboxBtn = document.getElementById('close-lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxPlaceholder = document.getElementById('lightbox-placeholder');
+      const lightboxTitle = document.getElementById('lightbox-title');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+
+      const hideLightbox = () => {
+        if (!galleryLightbox) return;
+        galleryLightbox.classList.add('hidden');
+        galleryLightbox.classList.remove('flex');
+        document.body.style.overflow = '';
+      };
+
+      galleryItems.forEach((item) => {
+        item.addEventListener('click', () => {
+          const src = item.getAttribute('data-src');
+          const title = item.getAttribute('data-title') || 'Gallery Frame';
+          const caption = item.getAttribute('data-caption') || '';
+
+          lightboxTitle.textContent = title;
+          lightboxCaption.textContent = caption;
+
+          if (src) {
+            lightboxImg.src = src;
+            lightboxImg.classList.remove('hidden');
+            lightboxPlaceholder.classList.add('hidden');
+            lightboxImg.onerror = () => {
+              lightboxImg.classList.add('hidden');
+              lightboxPlaceholder.classList.remove('hidden');
+            };
+          } else {
+            lightboxImg.classList.add('hidden');
+            lightboxPlaceholder.classList.remove('hidden');
+          }
+
+          galleryLightbox.classList.remove('hidden');
+          galleryLightbox.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      if (closeLightboxBtn) closeLightboxBtn.addEventListener('click', hideLightbox);
+      if (galleryLightbox) {
+        galleryLightbox.addEventListener('click', (e) => {
+          if (e.target === galleryLightbox) hideLightbox();
+        });
+      }
+
+      // 14. Global Escape Key Handler for Modals & Drawer
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeMobileMenu();
+          hideContactModal();
+          hideProjectModal();
+          hideLightbox();
+        }
+      });
+
+      // 15. Back-to-Top Smooth Scroll
+      const backToTopBtn = document.getElementById('back-to-top-btn');
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
